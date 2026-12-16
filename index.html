@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06070a">
+<title>William Neres • Vídeo com IA, edição e design</title>
+<meta name="description" content="William Neres, criador de vídeos com IA, editor de vídeo e designer. Vídeos publicitários, projetos autorais e produção sob medida, do roteiro à edição.">
+<link rel="icon" href="media/favicon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.87l14 8a1 1 0 0 1 0 1.74l-14 8A1 1 0 0 1 6 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.8" d="M7.5 4v16M16.5 4v16"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9ZM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></symbol>
+</svg>
+<a class="skip" href="#filmes">Pular para os filmes</a>
+<div id="inicio" class="opening">
+ <div class="bloom"></div>
+ <div id="negative" role="group" aria-label="Película interativa dos nove filmes">
+  <img class="alternative" src="media/skate0.jpg" alt="">
+  <canvas id="ribbon" tabindex="0" aria-label="Arraste ou use as setas para percorrer os nove filmes. Enter abre o filme selecionado."></canvas>
+ </div>
+ <header class="wrap">
+ <a href="#inicio" aria-label="William Designer, início"><img class="brand" src="media/marca.svg" alt="William Designer"></a>
+ <nav aria-label="Principal">
+ <a href="#filmes">Filmes</a><a href="#estudio">Estúdio 3D</a><a href="#sobre">Sobre mim</a>
+ </nav>
+ <a class="contact" href="#contato">Contato <svg><use href="#up"/></svg></a>
+ </header>
+ <div class="wrap identity">
+ <div class="bio">
+ <p class="tag"><span></span>Vídeo com IA &nbsp; / &nbsp; Edição &nbsp; / &nbsp; Design</p>
+ <h1>William<br><span class="surname">Neres</span><span>.</span></h1>
+ <p class="lead">Crio vídeos com IA, do roteiro à edição final. Também trabalho em etapas específicas de criação, design e montagem.</p>
+ <div class="calls"><button id="watch"><svg><use href="#play"/></svg> Ver showreel <small>00:23</small></button><a href="#filmes">Ver filmes <svg><use href="#next"/></svg></a></div>
+ </div>
+ </div>
+ <div class="wrap selector">
+ <div class="dragLabel"><svg viewBox="0 0 32 24"><path d="m6 7-5 5 5 5m20-10 5 5-5 5"/><circle cx="16" cy="12" r="5"/></svg> Arraste a película</div>
+ <div class="navFilm"><button id="last" aria-label="Filme anterior"><svg><use href="#next"/></svg></button><div id="contactSheet"></div><button id="nextFilm" aria-label="Próximo filme"><svg><use href="#next"/></svg></button></div>
+ <button class="chosen" aria-live="polite"><small id="counter"></small><b id="now"></b><svg><use href="#up"/></svg></button>
+ </div>
+<button id="still" aria-label="Pausar a película"><svg><use href="#pause"/></svg></button></div>
+<main class="wrap">
+
+<section id="filmes">
+<div class="listhead">
+<h2>Filmes<span>.</span><sup id="filmCount" aria-live="polite">09</sup></h2>
+<div class="views" role="group" aria-label="Visualização dos filmes">
+<button data-view="grid" aria-pressed="true" aria-label="Galeria" title="Galeria"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>
+<button data-view="list" aria-pressed="false" aria-label="Lista compacta" title="Lista compacta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div>
+<div class="filters" role="group" aria-label="Filtrar filmes"><button data-cat="all" aria-pressed="true">Todos</button><button data-cat="cinema" aria-pressed="false">Vídeos publicitários</button><button data-cat="author" aria-pressed="false">Duracell × Red Bull</button><button data-cat="mais" aria-pressed="false">Mais Delivery</button></div>
+</div>
+<div class="grid"></div>
+
+</section>
+<section id="estudio">
+ <div class="studioHead"><div><p class="tag"><span></span>Blender &nbsp; / &nbsp; A sessão não acaba</p>
+ <h2>Estúdio 3D<span>.</span></h2></div>
+ <p>Explore a pista que modelei para planejar o comercial. Escolha uma posição de câmera e veja como o plano ficou no filme.</p></div>
+ <div class="studioGrid">
+ <div class="sandbox"><img loading="lazy" src="media/pista3d.jpg" alt="Modelo da pista no Blender"><canvas tabindex="0" aria-label="Modelo 3D da pista. Use as setas para girar e mais ou menos para aproximar e afastar." id="park"></canvas>
+ <div class="mapTop"><span id="vista">01 / Vista geral</span><button id="wire" aria-pressed="false">Malha 3D</button></div>
+ <div class="mapTools"><span>Arraste para girar</span><div><button aria-label="Afastar" id="minus">−</button><button aria-label="Aproximar" id="plus">+</button><button id="reset" aria-label="Restaurar câmera"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 0 5"/></svg></button></div></div>
+ </div>
+ <div class="locations"><div class="angles" role="group" aria-label="Posições da câmera"></div><button id="spotFilm"><img loading="lazy" src="media/pista0.jpg" alt=""><span><svg><use href="#play"/></svg>Ver no filme <small>00:00</small></span></button></div>
+ </div>
+ </section>
+
+<section id="sobre">
+<h2>Sobre mim<span>.</span></h2>
+<div><p>Sou formado em Publicidade e trabalho na área há mais de quatro anos. Atuo como designer há mais de um ano. A formação em fotografia me ajuda a escolher a luz e o enquadramento de cada cena.</p>
+<p>Antes de gerar um plano com IA, defino o que ele precisa comunicar. Uso o storyboard para testar a narrativa e o Blender para planejar cenários e movimentos de câmera. Na edição, ajusto os cortes à voz, à trilha e aos efeitos sonoros.</p>
+<div class="ferramentas"><h3>Ferramentas que uso</h3>
+<dl><div><dt>Imagem e vídeo</dt><dd>Higgsfield e Midjourney</dd></div>
+<div><dt>Design, 3D e edição</dt><dd>Adobe Creative Cloud e Blender</dd></div>
+<div><dt>Criação e código</dt><dd>Claude, Claude Code, ChatGPT e Codex</dd></div></dl></div></div>
+</section>
+</main>
+<footer id="contato"><div class="wrap">
+<div class="bottom"><div><h2>Vamos conversar?</h2><p class="invite">Estou disponível para novos projetos. Para pedir um orçamento, conte o que você quer criar, onde pretende usar o material e qual é o prazo.</p></div><div><div class="address"><a href="mailto:williamsndesigner@gmail.com">williamsndesigner@gmail.com</a><button id="copy" aria-label="Copiar e-mail"><svg><use href="#copy-icon"/></svg></button></div>
+<div class="phones"><a href="tel:+5547989039818">(47) 98903-9818</a><a href="https://instagram.com/william.neres07" target="_blank" rel="noopener noreferrer">@william.neres07 <svg><use href="#up"/></svg></a></div>
+<output aria-live="polite"></output></div></div>
+<div class="foot"><small>© William Neres 2026</small><a href="#inicio">Voltar ao início <svg><use href="#up"/></svg></a></div></div></footer>
+<dialog id="cinema" aria-labelledby="title"><div class="window">
+<div class="bar"><span id="position"></span><button id="dismiss" aria-label="Fechar filme" autofocus>Fechar <svg><use href="#close"/></svg></button></div>
+<div class="detail">
+<div class="screen"><video id="film" controls playsinline preload="metadata"></video></div>
+<div class="story">
+<span id="client"></span><h2 id="title"></h2><p id="plot"></p>
+<div class="filmActions">
+<a id="quote" aria-label="Pedir orçamento por e-mail" title="Pedir orçamento por e-mail">Pedir orçamento <svg aria-hidden="true"><use href="#up"/></svg></a>
+<button id="filmLink"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span></span></button>
+</div>
+<input id="linkField" readonly aria-label="Link direto do filme" hidden>
+<button class="making" id="filmProcess" hidden>Ver processo <svg><use href="#up"/></svg></button>
+<div class="chapters">
+<div class="marks"><h3>Cenas do filme</h3><span id="stamp"></span></div>
+<div class="strip" role="group" aria-label="Escolher uma cena para assistir"></div>
+<p id="note" aria-live="polite"></p>
+</div>
+<div class="switch"><button id="prev" aria-label="Filme anterior"><svg><use href="#next"/></svg></button><button id="forward">Próximo filme <svg><use href="#next"/></svg></button></div>
+</div>
+</div>
+</div></dialog>
+<dialog id="atelier" aria-labelledby="workTitle">
+<div class="workArea">
+<div class="bar"><span>Processo de criação</span><button id="backWork" autofocus>Fechar <svg><use href="#close"/></svg></button></div>
+<h2 id="workTitle"></h2>
+<div class="steps" role="group" aria-label="Etapas de criação"></div>
+<div class="workGrid">
+<div class="board"></div>
+<div class="workText" aria-live="polite"><span class="eyebrow" id="stageNo"></span><h3 id="stageTitle"></h3><p id="stageBody"></p>
+<button id="result">Ver no filme <svg><use href="#play"/></svg></button>
+<button id="enterPark" hidden>Explorar pista em 3D <svg><use href="#up"/></svg></button><div class="stepNav"><button id="beforeStage" aria-label="Etapa anterior"><svg><use href="#next"/></svg></button><button id="afterStage">Próxima etapa <svg><use href="#next"/></svg></button></div></div>
+</div></div></dialog>
+<dialog id="photo" aria-label="Imagem ampliada"><button id="backPhoto" autofocus>Fechar <svg><use href="#close"/></svg></button><button id="enlarge" aria-label="Alternar zoom"><img alt=""></button></dialog>
+<script src="filmes.js"></script>
+<script src="site.js"></script>
+<script src="cinema.js"></script>
+</body></html>
