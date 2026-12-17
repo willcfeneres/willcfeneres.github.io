@@ -77,6 +77,7 @@ h2{font-size:clamp(52px,5.15vw,100px)}
 .disclaimer{color:#60605c;margin-top:50px;font-size:15px}
 #sobre,.bottom{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding:clamp(70px,7vw,132px) 0}
 #sobre{border-top:1px solid var(--border)}
+#sobre .retrato{display:block;width:min(100%,420px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;margin-top:28px}
 #sobre p{font-size:clamp(21px,1.95vw,38px);line-height:1.35;letter-spacing:-.03em;max-width:41ch;text-wrap:pretty}
 #sobre p+p{margin-top:1em}
 footer{background:#121212;color:var(--paper)}
