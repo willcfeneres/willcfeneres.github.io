@@ -571,3 +571,6 @@ h1{font-size:13vw}
  .filmActions a,.filmActions button{font-size:14px;gap:5px}
  #quote{padding:0 12px}
 }
+
+.grid:not(.compact) .abalone .poster{display:block;aspect-ratio:16/9;background:#031a1e}
+.abalone .caption{padding-bottom:0}

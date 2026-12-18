@@ -5,7 +5,7 @@ const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
 
 const dlg=$('#cinema'),film=$('#film'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const tryPlay=v=>v.play().catch(()=>{});
-const groups={cinema:[5,6,7,8],author:[0,1],mais:[2,3,4]};
+const groups={cinema:[9,5,6,7,8],author:[0,1],mais:[2,3,4]};
 const allFilms=Object.values(groups).flat();
 let current=-1,cards=allFilms,returnFocus;
 $('#watch').onclick=()=>openMovie(-1);
@@ -19,25 +19,25 @@ function stopPreview(card){
  card.querySelector('.poster').classList.remove('active')
 }
 allFilms.forEach(i=>{
- const f=filmes[i];
+ const f=filmes[i],vertical=i>1&&f.id!=='abalone';
  const card=document.createElement('button');
- card.className='card'+(i>1?' vertical':'');
+ card.className='card'+(vertical?' vertical':'');
  card.setAttribute('aria-label','Assistir a '+f.nome+' • '+f.marca);
  card.setAttribute('aria-haspopup','dialog');
  card.innerHTML='<span class="poster"><img alt="" loading="lazy" src="'+url(f.id+f.capa+'.jpg')+'"><i class="disc">'+icon('play')+'</i><span class="time">'+f.duracao+'</span></span>'+
  '<span class="caption"><span class="eyebrow">'+(groups.cinema.includes(i)?f.tipo+' · '+f.marca:i<2?['Animação com IA','Skate · Vídeo com IA'][i]:f.tipo)+'</span><span class="title">'+f.nome+icon('up')+'</span><span class="tease">'+f.chamada+'</span></span>';
  const item=document.createElement('article');
- item.className='project'+(i>1?' portraitCard':'')+(f.id==='joia'?' feature':'');
+ item.className='project'+(vertical?' portraitCard':f.id==='abalone'?' feature abalone':'')+(f.id==='joia'?' feature':'');
  const line=document.createElement('span');
  line.className='lineInfo';
- line.innerHTML='<span class="lineName">'+f.nome+'</span><span class="lineSector">'+f.marca+(groups.mais.includes(i)?' · '+f.tipo:'')+'</span><span class="format">'+(i<2?'16:9':'9:16')+'</span><span class="duration">'+f.duracao+'</span>'+icon('play');
+ line.innerHTML='<span class="lineName">'+f.nome+'</span><span class="lineSector">'+f.marca+(groups.mais.includes(i)?' · '+f.tipo:'')+'</span><span class="format">'+(!vertical?'16:9':'9:16')+'</span><span class="duration">'+f.duracao+'</span>'+icon('play');
  line.setAttribute('aria-hidden','true');
  card.append(line);
  item.append(card);
  if(f.id==='joia'){
   const poster=card.querySelector('.poster');
   [2,3].forEach(num=>{let pic=document.createElement('img');pic.alt='';pic.loading='lazy';pic.src=url(f.id+num+'.jpg');poster.append(pic)});
-  $('.grid').prepend(item)
+  $('.grid').append(item)
  }else $('.grid').append(item);
  if(processos[f.id]){
   const action=document.createElement('button');
@@ -60,10 +60,10 @@ allFilms.forEach(i=>{
    const v=document.createElement('video'),poster=card.querySelector('.poster');
    v.muted=true;v.playsInline=true;v.setAttribute('aria-hidden','true');
    v.src=url(f.id+'.mp4');poster.append(v);
-   v.onloadedmetadata=()=>{v.currentTime=[13.04,10.05,.35,17.3,.28,0,4.1,.2,8.6][i]};
+   v.onloadedmetadata=()=>{v.currentTime=[13.04,10.05,.35,17.3,.28,0,4.1,.2,8.6,11.2][i]};
    v.onseeked=()=>{if(v.isConnected)tryPlay(v)};
    v.onplaying=()=>poster.classList.add('active');
-   v.ontimeupdate=()=>{if(v.currentTime>[17.5,15.95,5,22.7,5.6,0,11.9,5.9,15.95][i])cancel()}
+   v.ontimeupdate=()=>{if(v.currentTime>[17.5,15.95,5,22.7,5.6,0,11.9,5.9,15.95,14.6][i])cancel()}
   },300)
  };
  card.onpointerleave=cancel;
@@ -130,7 +130,7 @@ function selectScene(n){
 function openMovie(index,start=0){
  current=index;const f=filmes[index];
  film.pause();
- dlg.classList.toggle('reelMode',!f);dlg.classList.toggle('portrait',index>=2);
+ dlg.classList.toggle('reelMode',!f);dlg.classList.toggle('portrait',index>=2&&f.id!=='abalone');
  $('#position').textContent=f?'Filme '+(cards.indexOf(index)+1)+' de '+cards.length:'Showreel 2026';
  $('#title').textContent=f?f.nome:'Showreel 2026';
  film.setAttribute('aria-label',$('#title').textContent);

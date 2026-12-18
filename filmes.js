@@ -323,6 +323,46 @@ const filmes = [
         "A vista"
       ]
     ]
+  },
+  {
+    "id": "abalone",
+    "nome": "O brilho que é só seu",
+    "marca": "Abalone Joias",
+    "tipo": "Filme de produto",
+    "duracao": "00:30",
+    "capa": 2,
+    "chamada": "Uma gota rompe a superfície. No fundo do mar, a luz revela um colar sobre o nácar.",
+    "texto": "A câmera acompanha a luz até uma concha. O brilho do nácar dá lugar ao da pedra, que reaparece no colo da modelo. Na edição, integrei o colar à concha e ajustei o movimento da câmera para manter a joia no lugar durante a aproximação.",
+    "fps": 25,
+    "quadros": [
+      12,
+      145,
+      322,
+      415,
+      664
+    ],
+    "cenas": [
+      [
+        "A gota",
+        "Uma gota paira sobre a água."
+      ],
+      [
+        "A concha",
+        "A luz atravessa a água e revela o colar."
+      ],
+      [
+        "O pingente",
+        "A pedra suspensa reflete a luz nas facetas."
+      ],
+      [
+        "O olhar",
+        "A modelo se volta para a luz."
+      ],
+      [
+        "Abalone Joias",
+        "O colar e a concha dividem o último plano."
+      ]
+    ]
   }
 ];
 const processos = {
